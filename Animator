@@ -108,7 +108,7 @@ function configureAnimationSet(name, fileList)
 	animTable[name].connections = {}
 
 	-- check for config values
-	local config = script:FindFirstChild(name)
+	local config = nil
 	if (config ~= nil) then
 --		print("Loading anims " .. name)
 		table.insert(animTable[name].connections, config.ChildAdded:connect(function(child) configureAnimationSet(name, fileList) end))
