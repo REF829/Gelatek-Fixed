@@ -156,7 +156,7 @@ function scriptChildModified(child)
 	end	
 end
 
-scriptChildModified()
+--scriptChildModified()
 
 -- Clear any existing animation tracks
 -- Fixes issue with characters that are moved in and out of the Workspace accumulating tracks
@@ -554,22 +554,6 @@ if not FFlagUserAnimateRemoveEmoteChatHook then
 	end)
 end
 
--- emote bindable hook
-script:WaitForChild("PlayEmote").OnInvoke = function(emote)
-	-- Only play emotes when idling
-	if pose ~= "Standing" then
-		return
-	end
-	if emoteNames[emote] ~= nil then
-		-- Default emotes
-		playAnimation(emote, EMOTE_TRANSITION_TIME, Humanoid)
-
-		return true, currentAnimTrack
-	end
-
-	-- Return false to indicate that the emote could not be played
-	return false
-end
 -- main program
 
 -- initialize to idle
